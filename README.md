@@ -4,12 +4,6 @@
 
 Simpulkan adalah chatbot dokumen berbasis RAG (Retrieval-Augmented Generation). Unggah satu file PDF, ajukan pertanyaan dalam bahasa Indonesia atau Inggris, dan dapatkan jawaban yang dilengkapi penanda sitasi `[1]`, `[2]` yang menunjuk ke halaman dan potongan teks asli di dokumen.
 
-> Tambahkan screenshot aplikasi di sini, misalnya `docs/screenshot.png`:
->
-> `![Tampilan Simpulkan](docs/screenshot.png)`
-
-**Demo:** _tambahkan tautan Streamlit Community Cloud di sini setelah deploy_
-
 ## Fitur
 
 - **Tanya-jawab dari isi PDF.** Jawaban hanya disusun dari potongan dokumen yang relevan.
@@ -63,8 +57,6 @@ simpulkan/
     └── config.toml   tema Streamlit
 ```
 
-`rag.py` tidak berisi kode Streamlit, jadi fungsinya bisa diuji atau dipakai ulang di luar aplikasi.
-
 ## Menjalankan di komputer sendiri
 
 **Prasyarat:** Python 3.10 atau lebih baru dan Gemini API key (gratis di [Google AI Studio](https://aistudio.google.com/apikey)).
@@ -97,20 +89,6 @@ GOOGLE_API_KEY=isi_api_key_kamu_di_sini
 
 > **Jangan commit `.env` ke repositori.** File itu sudah masuk `.gitignore`. Jika key terlanjur bocor, hapus dan buat key baru.
 
-Jika `GOOGLE_API_KEY` tidak ditemukan, kolom input key akan muncul di sidebar sebagai cadangan.
-
-## Deploy ke Streamlit Community Cloud
-
-1. Push proyek ke GitHub (tanpa `.env`).
-2. Di [share.streamlit.io](https://share.streamlit.io), pilih repositori dan file utama `app.py`.
-3. Di **Advanced settings → Secrets**, isi:
-   ```toml
-   GOOGLE_API_KEY = "api-key-kamu"
-   ```
-4. Deploy.
-
-Pasang batas kuota di akun Google AI Studio supaya key tidak terkuras jika tautan dibagikan luas.
-
 ## Konfigurasi
 
 Semua nilai bawaan ada di `config.py`:
@@ -139,15 +117,6 @@ Untuk mengubah perilaku bot, misalnya gaya jawaban atau aturan sitasi, edit `pro
 - **Batas pertanyaan bersifat ringan.** Memuat ulang halaman membuka sesi baru.
 - **Privasi.** Isi dokumen dikirim ke layanan Gemini (Google). Jangan unggah dokumen rahasia.
 - Kualitas jawaban bergantung pada kualitas teks PDF dan pada model. Selalu periksa kartu sumber untuk hal yang penting.
-
-## Rencana pengembangan
-
-- [ ] Penolakan otomatis saat skor kemiripan rendah, agar bot tidak mengarang
-- [ ] Simpan indeks FAISS ke disk
-- [ ] Dukungan beberapa PDF sekaligus
-- [ ] Memori percakapan untuk pertanyaan lanjutan
-- [ ] Evaluasi retrieval dengan set tanya-jawab kecil
-- [ ] OCR untuk PDF hasil scan
 
 ## Lisensi
 ---
